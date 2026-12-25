@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg-page: #f5f9ff;
+  --bg-page-alt: #eaf3ff;
+  --bg-card: #ffffff;
+  --bg-surface: #f0f6ff;
+  --text-primary: #0b1c39;
+  --text-secondary: #4a607d;
+  --text-muted: #647b99;
+  --accent: #0d6efd;
+  --accent-secondary: #38a8ff;
+  --border-subtle: rgba(13, 110, 253, 0.16);
+  --shadow-card: 0 10px 30px -10px rgba(13, 71, 161, 0.14), 0 4px 12px -4px rgba(13, 71, 161, 0.08);
+  --scrollbar-track: #edf3fb;
+  --scrollbar-thumb: #93b5e1;
+  --logo-bar-1: #0b5ed7;
+  --logo-bar-2: #26b2ff;
+  --logo-arrow-1: #0b5ed7;
+  --logo-arrow-2: #00c4ff;
+  --hero-wave-1a: rgba(147, 197, 253, 0.24);
+  --hero-wave-1b: rgba(96, 165, 250, 0.34);
+  --hero-wave-1c: rgba(56, 189, 248, 0.2);
+  --hero-wave-2a: rgba(255, 255, 255, 0.5);
+  --hero-wave-2b: rgba(234, 244, 255, 0.72);
+  --hero-wave-2c: rgba(247, 250, 255, 1);
+  --laptop-screen-1: #082454;
+  --laptop-screen-2: #0d47a1;
+  --laptop-bar-1: #0d6efd;
+  --laptop-bar-2: #38bdf8;
+  --laptop-arrow-1: #38bdf8;
+  --laptop-arrow-2: #a5f3fc;
+  --chip-1: #1d9bff;
+  --chip-2: #0842a0;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --bg-page: #020d20;
+  --bg-page-alt: #061a35;
+  --bg-card: #061a35;
+  --bg-surface: #0a2244;
+  --text-primary: #f4f8ff;
+  --text-secondary: #b6c9e2;
+  --text-muted: #829ab8;
+  --accent: #00e5ff;
+  --accent-secondary: #38bdf8;
+  --border-subtle: rgba(0, 229, 255, 0.25);
+  --shadow-card: 0 12px 35px -10px rgba(0, 0, 0, 0.65), 0 0 24px rgba(0, 229, 255, 0.08);
+  --scrollbar-track: #04132a;
+  --scrollbar-thumb: #1e4b78;
+  --logo-bar-1: #0077ff;
+  --logo-bar-2: #00e5ff;
+  --logo-arrow-1: #00b4ff;
+  --logo-arrow-2: #00f5ff;
+  --hero-wave-1a: rgba(0, 229, 255, 0.07);
+  --hero-wave-1b: rgba(0, 184, 255, 0.18);
+  --hero-wave-1c: rgba(0, 229, 255, 0.25);
+  --hero-wave-2a: rgba(2, 13, 32, 0.72);
+  --hero-wave-2b: rgba(2, 13, 32, 0.9);
+  --hero-wave-2c: rgba(2, 13, 32, 1);
+  --laptop-screen-1: #041a3b;
+  --laptop-screen-2: #063160;
+  --laptop-bar-1: #0284c7;
+  --laptop-bar-2: #00f5ff;
+  --laptop-arrow-1: #00b8ff;
+  --laptop-arrow-2: #99f6ff;
+  --chip-1: #00f5ff;
+  --chip-2: #0284c7;
+}
+
+@supports not (scrollbar-color: auto) {
+  html {
+    scrollbar-width: auto;
+  }
+  html::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  html::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+  html::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: clip;
+  transition: background-color 0.28s ease, color 0.28s ease;
+}
+
+/* Smooth theme transition helper for interactive surfaces */
+.theme-surface {
+  transition:
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+/* Glow utilities for dark theme */
+.dark .glow-cyan {
+  box-shadow: 0 0 24px rgba(0, 229, 255, 0.22), inset 0 0 18px rgba(0, 229, 255, 0.06);
+}
+.dark .glow-cyan-strong {
+  box-shadow: 0 0 36px rgba(0, 229, 255, 0.35), 0 0 14px rgba(0, 229, 255, 0.22);
+}
+.dark .glow-purple {
+  box-shadow: 0 0 24px rgba(139, 92, 246, 0.25), inset 0 0 18px rgba(139, 92, 246, 0.06);
+}
+.dark .glow-teal {
+  box-shadow: 0 0 24px rgba(20, 184, 166, 0.22), inset 0 0 18px rgba(20, 184, 166, 0.06);
+}
+
+/* Light theme soft glass shadow */
+.light-glass {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(242, 248, 255, 0.88));
+  backdrop-filter: blur(12px);
+}
+.dark .light-glass {
+  background: linear-gradient(145deg, rgba(7, 27, 56, 0.88), rgba(4, 18, 40, 0.92));
+  backdrop-filter: blur(14px);
+}
+
+/* Hero subtle ambient animations (respects prefers-reduced-motion) */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes floatAlt {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes chartDraw {
+  from {
+    stroke-dashoffset: 320;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-float-slow {
+    animation: floatSlow 5.2s ease-in-out infinite;
+  }
+  .animate-float-mid {
+    animation: floatSlow 4.4s ease-in-out 0.6s infinite;
+  }
+  .animate-float-alt {
+    animation: floatAlt 4.8s ease-in-out 0.3s infinite;
+  }
+  .animate-pulse-glow {
+    animation: pulseGlow 3.6s ease-in-out infinite;
+  }
+  .animate-chart-draw {
+    stroke-dasharray: 320;
+    animation: chartDraw 1.8s ease-out forwards;
+  }
+}
+
+/* Scroll-driven progressive reveal (never hides content when unsupported or reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes revealUp {
+      from {
+        opacity: 0.25;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scroll-reveal {
+      animation: revealUp linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
+
+/* Accessible native dialog styling & top-layer transitions */
+dialog.app-modal {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(92vw, 480px);
+  width: 100%;
+  margin: auto;
+  overflow: visible;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.2s ease, transform 0.2s ease, display 0.2s allow-discrete, overlay 0.2s allow-discrete;
+}
+
+dialog.app-modal::backdrop {
+  background: rgba(2, 13, 32, 0.58);
+  backdrop-filter: blur(5px);
+  transition: opacity 0.2s ease, display 0.2s allow-discrete, overlay 0.2s allow-discrete;
+}
+
+@starting-style {
+  dialog.app-modal[open] {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  dialog.app-modal[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* Subtle dot pattern for dark sections */
+.hero-grid-light {
+  background-image: radial-gradient(rgba(13, 110, 253, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.hero-grid-dark {
+  background-image: radial-gradient(rgba(0, 229, 255, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Custom thin scrollbars inside dashboard preview */
+.dash-scroll {
+  scrollbar-width: thin;
+}
