@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   AlertTriangle,
+  ArrowRight,
   BarChart3,
   Bell,
   CheckCircle2,
@@ -179,6 +181,16 @@ export function DashboardPreview() {
                 </li>
               ))}
             </ul>
+
+            <div className="mt-7 flex justify-center lg:justify-start">
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-5 py-2.5 text-[14px] font-bold text-[#0D6EFD] shadow-sm transition-all hover:bg-[#0D6EFD] hover:text-white dark:border-[#00E5FF]/45 dark:bg-[#061D3A] dark:text-[#00E5FF] dark:hover:bg-[#00E5FF] dark:hover:text-[#021226]"
+              >
+                Open Full Dashboard
+                <ArrowRight className="h-4 w-4" strokeWidth={2.4} />
+              </Link>
+            </div>
           </ScrollReveal>
 
           {/* Right Dashboard Mockup Window */}

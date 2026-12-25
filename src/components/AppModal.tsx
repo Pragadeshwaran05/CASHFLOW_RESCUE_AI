@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowRight, CheckCircle2, Sparkles, X } from "lucide-react";
 
 export type ModalState =
@@ -116,13 +117,14 @@ export function AppModal({ modal, onClose, onSwitchAuthMode }: AppModalProps) {
                   ? "Demo preview verified. Redirecting you to your financial dashboard."
                   : "Your CashFlow Rescue AI workspace preview has been prepared."}
               </p>
-              <button
-                type="button"
+              <Link
+                href="/dashboard"
                 onClick={onClose}
-                className="mt-6 inline-flex items-center gap-1.5 rounded-lg bg-[#0D6EFD] px-5 py-2.5 text-[14px] font-bold text-white dark:bg-[#00E5FF] dark:text-[#021226] cursor-pointer"
+                className="mt-6 inline-flex items-center gap-1.5 rounded-lg bg-[#0D6EFD] px-5 py-2.5 text-[14px] font-bold text-white hover:brightness-105 dark:bg-[#00E5FF] dark:text-[#021226] cursor-pointer"
               >
-                Continue Exploring
-              </button>
+                Open Dashboard
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           ) : (
             <div>
