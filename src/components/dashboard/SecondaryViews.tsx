@@ -2,14 +2,8 @@
 
 import React, { useState } from "react";
 import {
-  Activity,
-  AlertTriangle,
-  CheckCircle2,
   Download,
   FileText,
-  Layers,
-  ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import {
   BusinessDataset,
@@ -18,10 +12,13 @@ import {
   REPORT_TEMPLATES,
   TimeframeKey,
 } from "@/data/dashboardData";
+import { AIRecommendationsView } from "./AIRecommendationsView";
+import { AnomalyDetectionView } from "./AnomalyDetectionView";
 import { BusinessProfileView } from "./BusinessProfileView";
+import { BusinessSimulatorView } from "./BusinessSimulatorView";
 import { CashFlowForecastView } from "./CashFlowForecastView";
 import { FinancialDataView } from "./FinancialDataView";
-import { KpiCards } from "./KpiCards";
+import { RiskPredictionView } from "./RiskPredictionView";
 import { SalesExpensesView } from "./SalesExpensesView";
 import { useTheme } from "@/components/ThemeProvider";
 
@@ -55,8 +52,6 @@ export function SecondaryViews({
   onBackToOverview,
 }: SecondaryViewsProps) {
   const { theme, setTheme } = useTheme();
-  const [salesDelta, setSalesDelta] = useState(8);
-  const [expenseDelta, setExpenseDelta] = useState(-5);
   const [downloadedId, setDownloadedId] = useState<string | null>(null);
   const [alertThreshold, setAlertThreshold] = useState(10);
 
@@ -77,299 +72,19 @@ export function SecondaryViews({
   }
 
   if (section === "risk-prediction") {
-    return (
-      <div className="space-y-5">
-        <KpiCards business={business} />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {business.baseHealthIndicators.map((ind) => (
-            <div
-              key={ind.id}
-              className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-background)] p-5 shadow-[0_6px_20px_-10px_var(--shadow-color)] flex items-start gap-3.5 theme-surface"
-            >
-              <span
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-                style={{
-                  backgroundColor: "var(--badge-info-bg)",
-                  color: "var(--primary-color)",
-                }}
-              >
-                <ShieldCheck className="h-5 w-5" />
-              </span>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h3 className="text-[15.5px] font-bold text-[var(--text-primary)]">
-                    {ind.label}
-                  </h3>
-                  <span
-                    className="rounded-full px-2 py-0.5 text-[11px] font-bold capitalize"
-                    style={
-                      ind.status === "good"
-                        ? {
-                            backgroundColor: "var(--badge-success-bg)",
-                            color: "var(--success-color)",
-                          }
-                        : ind.status === "warning"
-                        ? {
-                            backgroundColor: "var(--badge-warning-bg)",
-                            color: "var(--warning-color)",
-                          }
-                        : {
-                            backgroundColor: "var(--badge-error-bg)",
-                            color: "var(--error-color)",
-                          }
-                    }
-                  >
-                    {ind.status}
-                  </span>
-                </div>
-                <p className="mt-1 text-[13px] text-[var(--text-secondary)]">
-                  {ind.detail}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
+    return <RiskPredictionView businessName={business.name} />;
   }
 
   if (section === "anomaly-detection") {
-    return (
-      <div className={panelCls}>
-        <div className="flex items-center gap-2.5 mb-4">
-          <Activity className="h-5 w-5 text-[var(--primary-color)]" />
-          <h2 className="text-[18px] font-extrabold text-[var(--text-primary)]">
-            Detected Spending Anomalies
-          </h2>
-        </div>
-        <div className="space-y-3">
-          {business.anomalies.map((item) => (
-            <div
-              key={item.id}
-              className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${subCardCls}`}
-            >
-              <div className="flex items-start gap-3">
-                <AlertTriangle
-                  className="h-5 w-5 shrink-0 mt-0.5"
-                  style={{
-                    color:
-                      item.severity === "High"
-                        ? "var(--error-color)"
-                        : item.severity === "Medium"
-                        ? "var(--warning-color)"
-                        : "var(--primary-color)",
-                  }}
-                />
-                <div>
-                  <p className="text-[14.5px] font-bold text-[var(--text-primary)]">
-                    {item.category} • {item.amount}
-                  </p>
-                  <p className="mt-0.5 text-[12.5px] text-[var(--text-secondary)]">
-                    {item.note}
-                  </p>
-                  <p className="mt-1 text-[11.5px] font-semibold text-[var(--text-secondary)]">
-                    Detected on {item.date}
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <span
-                  className="rounded-lg px-2.5 py-1 text-[12px] font-bold"
-                  style={{
-                    backgroundColor: "var(--badge-error-bg)",
-                    color: "var(--error-color)",
-                  }}
-                >
-                  {item.variance} vs avg
-                </span>
-                <span className="rounded-lg border border-[var(--border-color)] bg-[var(--card-background)] px-2.5 py-1 text-[12px] font-bold text-[var(--text-primary)]">
-                  {item.severity}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
+    return <AnomalyDetectionView businessName={business.name} />;
   }
 
   if (section === "business-simulator") {
-    const projectedSales = Math.round(business.kpis.sales.raw * (1 + salesDelta / 100));
-    const projectedExpenses = Math.round(business.kpis.expenses.raw * (1 + expenseDelta / 100));
-    const projectedProfit = projectedSales - projectedExpenses;
-    const profitDiff = projectedProfit - business.kpis.profit.raw;
-
-    return (
-      <div className={panelCls}>
-        <div className="flex items-center gap-2.5 mb-5">
-          <Layers className="h-5 w-5 text-[var(--primary-color)]" />
-          <h2 className="text-[18px] font-extrabold text-[var(--text-primary)]">
-            What-If Financial Simulator
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="space-y-5">
-            <div>
-              <div className="flex justify-between text-[13.5px] font-bold text-[var(--text-primary)] mb-2">
-                <label htmlFor="sim-sales">Projected Sales Change</label>
-                <span className="text-[var(--primary-color)]">
-                  {salesDelta >= 0 ? "+" : ""}
-                  {salesDelta}%
-                </span>
-              </div>
-              <input
-                id="sim-sales"
-                type="range"
-                min={-25}
-                max={40}
-                value={salesDelta}
-                onChange={(e) => setSalesDelta(Number(e.target.value))}
-                className="w-full accent-[var(--primary-color)] cursor-pointer"
-              />
-            </div>
-
-            <div>
-              <div className="flex justify-between text-[13.5px] font-bold text-[var(--text-primary)] mb-2">
-                <label htmlFor="sim-expenses">Expense Optimization</label>
-                <span style={{ color: "var(--success-color)" }}>
-                  {expenseDelta >= 0 ? "+" : ""}
-                  {expenseDelta}%
-                </span>
-              </div>
-              <input
-                id="sim-expenses"
-                type="range"
-                min={-25}
-                max={25}
-                value={expenseDelta}
-                onChange={(e) => setExpenseDelta(Number(e.target.value))}
-                className="w-full accent-[var(--primary-color)] cursor-pointer"
-              />
-            </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                setSalesDelta(0);
-                setExpenseDelta(0);
-              }}
-              className="rounded-xl border border-[var(--input-border)] bg-[var(--form-background)] px-4 py-2 text-[13px] font-semibold text-[var(--text-primary)] hover:bg-[var(--hover-surface)] hover:border-[var(--primary-color)] cursor-pointer"
-            >
-              Reset Baseline
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div className={subCardCls}>
-              <p className="text-[12px] font-semibold text-[var(--text-secondary)]">
-                Simulated Sales
-              </p>
-              <p className="mt-1 text-[22px] font-extrabold text-[var(--text-primary)]">
-                ₹{projectedSales.toLocaleString("en-IN")}
-              </p>
-            </div>
-            <div className={subCardCls}>
-              <p className="text-[12px] font-semibold text-[var(--text-secondary)]">
-                Simulated Expenses
-              </p>
-              <p className="mt-1 text-[22px] font-extrabold text-[var(--text-primary)]">
-                ₹{projectedExpenses.toLocaleString("en-IN")}
-              </p>
-            </div>
-            <div className="sm:col-span-2 rounded-xl border border-[var(--primary-color)]/35 bg-[var(--active-surface)] p-4">
-              <p className="text-[12px] font-semibold text-[var(--primary-color)]">
-                Simulated Monthly Net Profit
-              </p>
-              <div className="mt-1 flex flex-wrap items-baseline gap-3">
-                <p className="text-[28px] font-extrabold text-[var(--text-primary)]">
-                  ₹{projectedProfit.toLocaleString("en-IN")}
-                </p>
-                <span
-                  className="text-[13px] font-bold"
-                  style={{
-                    color: profitDiff >= 0 ? "var(--success-color)" : "var(--error-color)",
-                  }}
-                >
-                  {profitDiff >= 0 ? "▲ +" : "▼ −"}₹
-                  {Math.abs(profitDiff).toLocaleString("en-IN")} vs current
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
+    return <BusinessSimulatorView business={business} />;
   }
 
   if (section === "ai-recommendations") {
-    return (
-      <div className={panelCls}>
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <div className="flex items-center gap-2.5">
-            <Sparkles className="h-5 w-5 text-[var(--primary-color)]" />
-            <h2 className="text-[18px] font-extrabold text-[var(--text-primary)]">
-              Prioritized AI Recommendations
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={onBackToOverview}
-            className="text-[13px] font-bold text-[var(--primary-color)] hover:underline cursor-pointer"
-          >
-            ← Back to Dashboard
-          </button>
-        </div>
-
-        <div className="space-y-3">
-          {business.recommendations.map((rec) => {
-            const done = completedRecIds.includes(rec.id);
-            return (
-              <div
-                key={rec.id}
-                className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${subCardCls}`}
-              >
-                <div className="flex items-start gap-3">
-                  <CheckCircle2
-                    className="h-5.5 w-5.5 shrink-0 mt-0.5"
-                    style={{
-                      color: done ? "var(--success-color)" : "var(--text-secondary)",
-                    }}
-                  />
-                  <div>
-                    <p className="text-[15px] font-bold text-[var(--text-primary)]">
-                      {rec.text}
-                    </p>
-                    <p className="mt-0.5 text-[12.5px] text-[var(--text-secondary)]">
-                      Category: {rec.category} • Est. Impact: {rec.estimatedImpact} (+
-                      {rec.healthBoost} health pts)
-                    </p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => onToggleRecommendation(rec.id)}
-                  className="shrink-0 rounded-xl px-4 py-2 text-[12.5px] font-bold transition-all cursor-pointer"
-                  style={
-                    done
-                      ? {
-                          backgroundColor: "var(--badge-success-bg)",
-                          color: "var(--success-color)",
-                        }
-                      : {
-                          backgroundColor: "var(--primary-color)",
-                          color: theme === "dark" ? "#071426" : "#FFFFFF",
-                        }
-                  }
-                >
-                  {done ? "Completed" : "Mark Applied"}
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    );
+    return <AIRecommendationsView business={business} />;
   }
 
   if (section === "financial-reports") {

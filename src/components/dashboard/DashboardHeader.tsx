@@ -8,6 +8,7 @@ import {
   LayoutDashboard,
   Menu,
   Moon,
+  ShieldCheck,
   Store,
   Sun,
 } from "lucide-react";
@@ -52,19 +53,19 @@ const sectionMeta: Record<NavSectionId, { title: string; subtitle: string }> = {
   },
   "risk-prediction": {
     title: "Risk Prediction",
-    subtitle: "Continuous credit, liquidity, and margin risk scoring",
+    subtitle: "AI-powered risk analysis to identify, predict and prevent financial risks",
   },
   "anomaly-detection": {
     title: "Anomaly Detection",
-    subtitle: "Unusual transactions and spending spikes flagged by AI",
+    subtitle: "Detect unusual patterns and identify suspicious financial activities in real-time.",
   },
   "business-simulator": {
     title: "Business Simulator",
-    subtitle: "Model what-if scenarios for revenue growth and cost optimization",
+    subtitle: "Test business decisions, analyze outcomes and find the best strategy for your business.",
   },
   "ai-recommendations": {
     title: "AI Recommendations",
-    subtitle: "Actionable steps ranked by estimated cash flow impact",
+    subtitle: "Personalized, data-driven financial actions to improve your business health.",
   },
   "financial-reports": {
     title: "Financial Reports",
@@ -142,6 +143,8 @@ export function DashboardHeader({
           <div className="hidden sm:flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border-color)] bg-[var(--active-surface)] text-[var(--primary-color)]">
             {activeSection === "business-profile" || activeSection === "financial-data" ? (
               <Store className="h-5 w-5" strokeWidth={2.1} />
+            ) : activeSection === "risk-prediction" || activeSection === "anomaly-detection" ? (
+              <ShieldCheck className="h-5 w-5" strokeWidth={2.1} />
             ) : (
               <LayoutDashboard className="h-5 w-5" strokeWidth={2.1} />
             )}
