@@ -10,7 +10,6 @@ import {
   Layers,
   ShieldCheck,
   Sparkles,
-  Store,
 } from "lucide-react";
 import {
   BusinessDataset,
@@ -19,7 +18,9 @@ import {
   REPORT_TEMPLATES,
   TimeframeKey,
 } from "@/data/dashboardData";
+import { BusinessProfileView } from "./BusinessProfileView";
 import { ChartsSection } from "./ChartsSection";
+import { FinancialDataView } from "./FinancialDataView";
 import { KpiCards } from "./KpiCards";
 import { useTheme } from "@/components/ThemeProvider";
 
@@ -34,6 +35,12 @@ interface SecondaryViewsProps {
   onMarkAllRead: () => void;
   onBackToOverview: () => void;
 }
+
+const panelCls =
+  "rounded-2xl border border-[var(--border-color)] bg-[var(--card-background)] p-6 shadow-[0_6px_20px_-10px_var(--shadow-color)] theme-surface";
+
+const subCardCls =
+  "rounded-xl border border-[var(--border-color)] bg-[var(--form-background)] p-4 theme-surface";
 
 export function SecondaryViews({
   section,
@@ -66,88 +73,11 @@ export function SecondaryViews({
   }
 
   if (section === "business-profile") {
-    return (
-      <div className="rounded-2xl border border-[#D4E3FA] bg-white p-6 dark:border-[#1E3F6B] dark:bg-[#102640] shadow-sm">
-        <div className="flex items-center gap-3 pb-4 border-b border-[#E5EEFB] dark:border-[#1D3E68]">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF2FF] text-[#1264E8] dark:bg-[#16365E] dark:text-[#00D9FF]">
-            <Store className="h-5.5 w-5.5" />
-          </span>
-          <div>
-            <h2 className="text-[19px] font-extrabold text-[#101B46] dark:text-white">
-              {business.name}
-            </h2>
-            <p className="text-[13px] text-[#566A8F] dark:text-[#9BB5D6]">
-              Active business entity connected to CashFlow Rescue AI
-            </p>
-          </div>
-        </div>
-
-        <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {[
-            { label: "Industry", value: business.industry },
-            { label: "Location", value: business.location },
-            { label: "GST / Tax ID", value: business.gstId },
-            { label: "Reporting Currency", value: business.currency },
-          ].map((field) => (
-            <div
-              key={field.label}
-              className="rounded-xl border border-[#E3EEFF] bg-[#F5F9FF] p-4 dark:border-[#1C3D66] dark:bg-[#0B1E36]"
-            >
-              <dt className="text-[11.5px] font-semibold uppercase tracking-wider text-[#5A7094] dark:text-[#8FB0D8]">
-                {field.label}
-              </dt>
-              <dd className="mt-1.5 text-[15px] font-bold text-[#101B46] dark:text-white">
-                {field.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    );
+    return <BusinessProfileView businessId={business.id} />;
   }
 
   if (section === "financial-data") {
-    const rows = business.trends["6m"];
-    return (
-      <div className="rounded-2xl border border-[#D4E3FA] bg-white p-6 dark:border-[#1E3F6B] dark:bg-[#102640] shadow-sm overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <h2 className="text-[18px] font-extrabold text-[#101B46] dark:text-white">
-            Monthly Financial Ledger — {business.name}
-          </h2>
-          <span className="rounded-full bg-emerald-100 px-3 py-1 text-[11.5px] font-bold text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
-            Synced & Verified
-          </span>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-[#E3EEFF] dark:border-[#1C3D66] text-[12px] font-bold uppercase tracking-wider text-[#566A8F] dark:text-[#8FB0D8]">
-                <th className="py-3 pr-4">Month</th>
-                <th className="py-3 px-4">Sales</th>
-                <th className="py-3 px-4">Expenses</th>
-                <th className="py-3 px-4">Net Profit</th>
-                <th className="py-3 pl-4">Margin</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#EEF4FE] dark:divide-[#17345A] text-[13.5px]">
-              {rows.map((r) => {
-                const net = r.sales - r.expenses;
-                const margin = ((net / r.sales) * 100).toFixed(1);
-                return (
-                  <tr key={r.month} className="hover:bg-[#F5F9FF] dark:hover:bg-[#142F52]">
-                    <td className="py-3 pr-4 font-bold text-[#101B46] dark:text-white">{r.month} 2026</td>
-                    <td className="py-3 px-4 text-[#16274C] dark:text-[#DCE8F8]">₹{r.sales.toFixed(2)}L</td>
-                    <td className="py-3 px-4 text-rose-600 dark:text-rose-300">₹{r.expenses.toFixed(2)}L</td>
-                    <td className="py-3 px-4 font-bold text-emerald-600 dark:text-emerald-300">₹{net.toFixed(2)}L</td>
-                    <td className="py-3 pl-4 font-semibold text-[#1264E8] dark:text-[#00D9FF]">{margin}%</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    );
+    return <FinancialDataView businessId={business.id} />;
   }
 
   if (section === "risk-prediction") {
@@ -158,29 +88,45 @@ export function SecondaryViews({
           {business.baseHealthIndicators.map((ind) => (
             <div
               key={ind.id}
-              className="rounded-2xl border border-[#D4E3FA] bg-white p-5 dark:border-[#1E3F6B] dark:bg-[#102640] flex items-start gap-3.5"
+              className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-background)] p-5 shadow-[0_6px_20px_-10px_var(--shadow-color)] flex items-start gap-3.5 theme-surface"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF2FF] text-[#1264E8] dark:bg-[#16365E] dark:text-[#00D9FF]">
+              <span
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                style={{
+                  backgroundColor: "var(--badge-info-bg)",
+                  color: "var(--primary-color)",
+                }}
+              >
                 <ShieldCheck className="h-5 w-5" />
               </span>
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="text-[15.5px] font-bold text-[#101B46] dark:text-white">
+                  <h3 className="text-[15.5px] font-bold text-[var(--text-primary)]">
                     {ind.label}
                   </h3>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[11px] font-bold capitalize ${
+                    className="rounded-full px-2 py-0.5 text-[11px] font-bold capitalize"
+                    style={
                       ind.status === "good"
-                        ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"
+                        ? {
+                            backgroundColor: "var(--badge-success-bg)",
+                            color: "var(--success-color)",
+                          }
                         : ind.status === "warning"
-                        ? "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300"
-                        : "bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300"
-                    }`}
+                        ? {
+                            backgroundColor: "var(--badge-warning-bg)",
+                            color: "var(--warning-color)",
+                          }
+                        : {
+                            backgroundColor: "var(--badge-error-bg)",
+                            color: "var(--error-color)",
+                          }
+                    }
                   >
                     {ind.status}
                   </span>
                 </div>
-                <p className="mt-1 text-[13px] text-[#4B6186] dark:text-[#B5CBE6]">
+                <p className="mt-1 text-[13px] text-[var(--text-secondary)]">
                   {ind.detail}
                 </p>
               </div>
@@ -193,10 +139,10 @@ export function SecondaryViews({
 
   if (section === "anomaly-detection") {
     return (
-      <div className="rounded-2xl border border-[#D4E3FA] bg-white p-6 dark:border-[#1E3F6B] dark:bg-[#102640]">
+      <div className={panelCls}>
         <div className="flex items-center gap-2.5 mb-4">
-          <Activity className="h-5 w-5 text-[#1264E8] dark:text-[#00D9FF]" />
-          <h2 className="text-[18px] font-extrabold text-[#101B46] dark:text-white">
+          <Activity className="h-5 w-5 text-[var(--primary-color)]" />
+          <h2 className="text-[18px] font-extrabold text-[var(--text-primary)]">
             Detected Spending Anomalies
           </h2>
         </div>
@@ -204,35 +150,43 @@ export function SecondaryViews({
           {business.anomalies.map((item) => (
             <div
               key={item.id}
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-[#E3EEFF] bg-[#F5F9FF] p-4 dark:border-[#1D3E68] dark:bg-[#0B1E36]"
+              className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${subCardCls}`}
             >
               <div className="flex items-start gap-3">
                 <AlertTriangle
-                  className={`h-5 w-5 shrink-0 mt-0.5 ${
-                    item.severity === "High"
-                      ? "text-rose-500"
-                      : item.severity === "Medium"
-                      ? "text-amber-500"
-                      : "text-sky-500"
-                  }`}
+                  className="h-5 w-5 shrink-0 mt-0.5"
+                  style={{
+                    color:
+                      item.severity === "High"
+                        ? "var(--error-color)"
+                        : item.severity === "Medium"
+                        ? "var(--warning-color)"
+                        : "var(--primary-color)",
+                  }}
                 />
                 <div>
-                  <p className="text-[14.5px] font-bold text-[#101B46] dark:text-white">
+                  <p className="text-[14.5px] font-bold text-[var(--text-primary)]">
                     {item.category} • {item.amount}
                   </p>
-                  <p className="mt-0.5 text-[12.5px] text-[#4B6186] dark:text-[#B5CBE6]">
+                  <p className="mt-0.5 text-[12.5px] text-[var(--text-secondary)]">
                     {item.note}
                   </p>
-                  <p className="mt-1 text-[11.5px] font-semibold text-[#647B99] dark:text-[#8FB0D8]">
+                  <p className="mt-1 text-[11.5px] font-semibold text-[var(--text-secondary)]">
                     Detected on {item.date}
                   </p>
                 </div>
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                <span className="rounded-lg bg-rose-100 px-2.5 py-1 text-[12px] font-bold text-rose-600 dark:bg-rose-500/20 dark:text-rose-300">
+                <span
+                  className="rounded-lg px-2.5 py-1 text-[12px] font-bold"
+                  style={{
+                    backgroundColor: "var(--badge-error-bg)",
+                    color: "var(--error-color)",
+                  }}
+                >
                   {item.variance} vs avg
                 </span>
-                <span className="rounded-lg border border-blue-200 px-2.5 py-1 text-[12px] font-bold text-[#101B46] dark:border-[#245084] dark:text-white">
+                <span className="rounded-lg border border-[var(--border-color)] bg-[var(--card-background)] px-2.5 py-1 text-[12px] font-bold text-[var(--text-primary)]">
                   {item.severity}
                 </span>
               </div>
@@ -250,10 +204,10 @@ export function SecondaryViews({
     const profitDiff = projectedProfit - business.kpis.profit.raw;
 
     return (
-      <div className="rounded-2xl border border-[#D4E3FA] bg-white p-6 dark:border-[#1E3F6B] dark:bg-[#102640]">
+      <div className={panelCls}>
         <div className="flex items-center gap-2.5 mb-5">
-          <Layers className="h-5 w-5 text-[#1264E8] dark:text-[#00D9FF]" />
-          <h2 className="text-[18px] font-extrabold text-[#101B46] dark:text-white">
+          <Layers className="h-5 w-5 text-[var(--primary-color)]" />
+          <h2 className="text-[18px] font-extrabold text-[var(--text-primary)]">
             What-If Financial Simulator
           </h2>
         </div>
@@ -261,9 +215,9 @@ export function SecondaryViews({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="space-y-5">
             <div>
-              <div className="flex justify-between text-[13.5px] font-bold text-[#101B46] dark:text-white mb-2">
+              <div className="flex justify-between text-[13.5px] font-bold text-[var(--text-primary)] mb-2">
                 <label htmlFor="sim-sales">Projected Sales Change</label>
-                <span className="text-[#1264E8] dark:text-[#00D9FF]">
+                <span className="text-[var(--primary-color)]">
                   {salesDelta >= 0 ? "+" : ""}
                   {salesDelta}%
                 </span>
@@ -275,14 +229,14 @@ export function SecondaryViews({
                 max={40}
                 value={salesDelta}
                 onChange={(e) => setSalesDelta(Number(e.target.value))}
-                className="w-full accent-[#1264E8] dark:accent-[#00D9FF] cursor-pointer"
+                className="w-full accent-[var(--primary-color)] cursor-pointer"
               />
             </div>
 
             <div>
-              <div className="flex justify-between text-[13.5px] font-bold text-[#101B46] dark:text-white mb-2">
+              <div className="flex justify-between text-[13.5px] font-bold text-[var(--text-primary)] mb-2">
                 <label htmlFor="sim-expenses">Expense Optimization</label>
-                <span className="text-emerald-600 dark:text-[#22E89B]">
+                <span style={{ color: "var(--success-color)" }}>
                   {expenseDelta >= 0 ? "+" : ""}
                   {expenseDelta}%
                 </span>
@@ -294,7 +248,7 @@ export function SecondaryViews({
                 max={25}
                 value={expenseDelta}
                 onChange={(e) => setExpenseDelta(Number(e.target.value))}
-                className="w-full accent-[#1264E8] dark:accent-[#00D9FF] cursor-pointer"
+                className="w-full accent-[var(--primary-color)] cursor-pointer"
               />
             </div>
 
@@ -304,45 +258,45 @@ export function SecondaryViews({
                 setSalesDelta(0);
                 setExpenseDelta(0);
               }}
-              className="rounded-xl border border-[#CFE0FB] px-4 py-2 text-[13px] font-semibold text-[#3B527A] hover:bg-[#F4F8FF] dark:border-[#245084] dark:text-slate-200 dark:hover:bg-[#143054] cursor-pointer"
+              className="rounded-xl border border-[var(--input-border)] bg-[var(--form-background)] px-4 py-2 text-[13px] font-semibold text-[var(--text-primary)] hover:bg-[var(--hover-surface)] hover:border-[var(--primary-color)] cursor-pointer"
             >
               Reset Baseline
             </button>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div className="rounded-xl border border-[#DCE7FA] bg-[#F4F8FF] p-4 dark:border-[#1D406D] dark:bg-[#0B1E36]">
-              <p className="text-[12px] font-semibold text-[#566A8F] dark:text-[#9BB5D6]">
+            <div className={subCardCls}>
+              <p className="text-[12px] font-semibold text-[var(--text-secondary)]">
                 Simulated Sales
               </p>
-              <p className="mt-1 text-[22px] font-extrabold text-[#101B46] dark:text-white">
+              <p className="mt-1 text-[22px] font-extrabold text-[var(--text-primary)]">
                 ₹{projectedSales.toLocaleString("en-IN")}
               </p>
             </div>
-            <div className="rounded-xl border border-[#DCE7FA] bg-[#F4F8FF] p-4 dark:border-[#1D406D] dark:bg-[#0B1E36]">
-              <p className="text-[12px] font-semibold text-[#566A8F] dark:text-[#9BB5D6]">
+            <div className={subCardCls}>
+              <p className="text-[12px] font-semibold text-[var(--text-secondary)]">
                 Simulated Expenses
               </p>
-              <p className="mt-1 text-[22px] font-extrabold text-[#101B46] dark:text-white">
+              <p className="mt-1 text-[22px] font-extrabold text-[var(--text-primary)]">
                 ₹{projectedExpenses.toLocaleString("en-IN")}
               </p>
             </div>
-            <div className="sm:col-span-2 rounded-xl border border-[#20C4E8]/50 bg-gradient-to-r from-[#EAF3FF] to-[#E6FAFF] p-4 dark:border-[#00D9FF]/45 dark:from-[#0C2B54] dark:to-[#0A2F4A]">
-              <p className="text-[12px] font-semibold text-[#3B527A] dark:text-[#A5F3FC]">
+            <div className="sm:col-span-2 rounded-xl border border-[var(--primary-color)]/35 bg-[var(--active-surface)] p-4">
+              <p className="text-[12px] font-semibold text-[var(--primary-color)]">
                 Simulated Monthly Net Profit
               </p>
               <div className="mt-1 flex flex-wrap items-baseline gap-3">
-                <p className="text-[28px] font-extrabold text-[#101B46] dark:text-white">
+                <p className="text-[28px] font-extrabold text-[var(--text-primary)]">
                   ₹{projectedProfit.toLocaleString("en-IN")}
                 </p>
                 <span
-                  className={`text-[13px] font-bold ${
-                    profitDiff >= 0
-                      ? "text-emerald-600 dark:text-emerald-300"
-                      : "text-rose-600 dark:text-rose-300"
-                  }`}
+                  className="text-[13px] font-bold"
+                  style={{
+                    color: profitDiff >= 0 ? "var(--success-color)" : "var(--error-color)",
+                  }}
                 >
-                  {profitDiff >= 0 ? "▲ +" : "▼ −"}₹{Math.abs(profitDiff).toLocaleString("en-IN")} vs current
+                  {profitDiff >= 0 ? "▲ +" : "▼ −"}₹
+                  {Math.abs(profitDiff).toLocaleString("en-IN")} vs current
                 </span>
               </div>
             </div>
@@ -354,18 +308,18 @@ export function SecondaryViews({
 
   if (section === "ai-recommendations") {
     return (
-      <div className="rounded-2xl border border-[#D4E3FA] bg-white p-6 dark:border-[#1E3F6B] dark:bg-[#102640]">
+      <div className={panelCls}>
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-2.5">
-            <Sparkles className="h-5 w-5 text-[#1264E8] dark:text-[#00D9FF]" />
-            <h2 className="text-[18px] font-extrabold text-[#101B46] dark:text-white">
+            <Sparkles className="h-5 w-5 text-[var(--primary-color)]" />
+            <h2 className="text-[18px] font-extrabold text-[var(--text-primary)]">
               Prioritized AI Recommendations
             </h2>
           </div>
           <button
             type="button"
             onClick={onBackToOverview}
-            className="text-[13px] font-bold text-[#1264E8] hover:underline dark:text-[#00D9FF] cursor-pointer"
+            className="text-[13px] font-bold text-[var(--primary-color)] hover:underline cursor-pointer"
           >
             ← Back to Dashboard
           </button>
@@ -377,31 +331,40 @@ export function SecondaryViews({
             return (
               <div
                 key={rec.id}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-[#E3EEFF] bg-[#F5F9FF] p-4 dark:border-[#1D3E68] dark:bg-[#0B1E36]"
+                className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${subCardCls}`}
               >
                 <div className="flex items-start gap-3">
                   <CheckCircle2
-                    className={`h-5.5 w-5.5 shrink-0 mt-0.5 ${
-                      done ? "text-emerald-600 dark:text-[#22E89B]" : "text-slate-400 dark:text-slate-500"
-                    }`}
+                    className="h-5.5 w-5.5 shrink-0 mt-0.5"
+                    style={{
+                      color: done ? "var(--success-color)" : "var(--text-secondary)",
+                    }}
                   />
                   <div>
-                    <p className="text-[15px] font-bold text-[#101B46] dark:text-white">
+                    <p className="text-[15px] font-bold text-[var(--text-primary)]">
                       {rec.text}
                     </p>
-                    <p className="mt-0.5 text-[12.5px] text-[#566A8F] dark:text-[#9BB5D6]">
-                      Category: {rec.category} • Est. Impact: {rec.estimatedImpact} (+{rec.healthBoost} health pts)
+                    <p className="mt-0.5 text-[12.5px] text-[var(--text-secondary)]">
+                      Category: {rec.category} • Est. Impact: {rec.estimatedImpact} (+
+                      {rec.healthBoost} health pts)
                     </p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => onToggleRecommendation(rec.id)}
-                  className={`shrink-0 rounded-xl px-4 py-2 text-[12.5px] font-bold transition-colors cursor-pointer ${
+                  className="shrink-0 rounded-xl px-4 py-2 text-[12.5px] font-bold transition-all cursor-pointer"
+                  style={
                     done
-                      ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"
-                      : "bg-[#1264E8] text-white hover:bg-[#0E52C4] dark:bg-[#00D9FF] dark:text-[#041428]"
-                  }`}
+                      ? {
+                          backgroundColor: "var(--badge-success-bg)",
+                          color: "var(--success-color)",
+                        }
+                      : {
+                          backgroundColor: "var(--primary-color)",
+                          color: theme === "dark" ? "#071426" : "#FFFFFF",
+                        }
+                  }
                 >
                   {done ? "Completed" : "Mark Applied"}
                 </button>
@@ -415,10 +378,10 @@ export function SecondaryViews({
 
   if (section === "financial-reports") {
     return (
-      <div className="rounded-2xl border border-[#D4E3FA] bg-white p-6 dark:border-[#1E3F6B] dark:bg-[#102640]">
+      <div className={panelCls}>
         <div className="flex items-center gap-2.5 mb-4">
-          <FileText className="h-5 w-5 text-[#1264E8] dark:text-[#00D9FF]" />
-          <h2 className="text-[18px] font-extrabold text-[#101B46] dark:text-white">
+          <FileText className="h-5 w-5 text-[var(--primary-color)]" />
+          <h2 className="text-[18px] font-extrabold text-[var(--text-primary)]">
             Generated Financial Reports
           </h2>
         </div>
@@ -426,20 +389,20 @@ export function SecondaryViews({
           {REPORT_TEMPLATES.map((rep) => (
             <div
               key={rep.id}
-              className="flex items-center justify-between gap-3 rounded-xl border border-[#E3EEFF] bg-[#F5F9FF] p-4 dark:border-[#1D3E68] dark:bg-[#0B1E36]"
+              className={`flex items-center justify-between gap-3 ${subCardCls}`}
             >
               <div>
-                <p className="text-[14.5px] font-bold text-[#101B46] dark:text-white">
+                <p className="text-[14.5px] font-bold text-[var(--text-primary)]">
                   {rep.title}
                 </p>
-                <p className="mt-0.5 text-[12px] text-[#566A8F] dark:text-[#9BB5D6]">
+                <p className="mt-0.5 text-[12px] text-[var(--text-secondary)]">
                   {rep.period} • {rep.size}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setDownloadedId(rep.id)}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#EAF2FF] px-3.5 py-2 text-[12px] font-bold text-[#1264E8] hover:bg-[#1264E8] hover:text-white dark:bg-[#16365E] dark:text-[#00D9FF] dark:hover:bg-[#00D9FF] dark:hover:text-[#041428] transition-colors cursor-pointer"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[var(--active-surface)] px-3.5 py-2 text-[12px] font-bold text-[var(--primary-color)] hover:bg-[var(--primary-color)] hover:text-white dark:hover:text-[#071426] transition-colors cursor-pointer"
               >
                 <Download className="h-3.5 w-3.5" />
                 {downloadedId === rep.id ? "Queued" : "Export"}
@@ -453,15 +416,15 @@ export function SecondaryViews({
 
   if (section === "notifications") {
     return (
-      <div className="rounded-2xl border border-[#D4E3FA] bg-white p-6 dark:border-[#1E3F6B] dark:bg-[#102640]">
+      <div className={panelCls}>
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <h2 className="text-[18px] font-extrabold text-[#101B46] dark:text-white">
-            All Alerts & Notifications
+          <h2 className="text-[18px] font-extrabold text-[var(--text-primary)]">
+            All Alerts &amp; Notifications
           </h2>
           <button
             type="button"
             onClick={onMarkAllRead}
-            className="rounded-xl bg-[#EAF2FF] px-3.5 py-1.5 text-[12.5px] font-bold text-[#1264E8] dark:bg-[#16365E] dark:text-[#00D9FF] cursor-pointer"
+            className="rounded-xl bg-[var(--active-surface)] px-3.5 py-1.5 text-[12.5px] font-bold text-[var(--primary-color)] hover:brightness-95 dark:hover:brightness-110 cursor-pointer"
           >
             Mark all as read
           </button>
@@ -472,19 +435,19 @@ export function SecondaryViews({
               key={n.id}
               className={`rounded-xl border p-4 ${
                 n.read
-                  ? "border-[#E3EEFF] bg-[#F8FBFF] dark:border-[#1A3860] dark:bg-[#0B1E36]/60"
-                  : "border-[#B9D6FA] bg-[#EFF5FF] dark:border-[#00D9FF]/40 dark:bg-[#122F54]"
+                  ? "border-[var(--border-color)] bg-[var(--form-background)]"
+                  : "border-[var(--primary-color)]/45 bg-[var(--active-surface)]"
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <p className="text-[14.5px] font-bold text-[#101B46] dark:text-white">
+                <p className="text-[14.5px] font-bold text-[var(--text-primary)]">
                   {n.title}
                 </p>
-                <span className="text-[11.5px] text-[#5A7094] dark:text-[#9BB5D6]">
+                <span className="text-[11.5px] text-[var(--text-secondary)]">
                   {n.time}
                 </span>
               </div>
-              <p className="mt-1 text-[13px] text-[#4B6186] dark:text-[#C0D5EE]">
+              <p className="mt-1 text-[13px] text-[var(--text-secondary)]">
                 {n.description}
               </p>
             </li>
@@ -496,22 +459,22 @@ export function SecondaryViews({
 
   // Settings view
   return (
-    <div className="rounded-2xl border border-[#D4E3FA] bg-white p-6 dark:border-[#1E3F6B] dark:bg-[#102640] space-y-6">
+    <div className={`${panelCls} space-y-5`}>
       <div>
-        <h2 className="text-[18px] font-extrabold text-[#101B46] dark:text-white">
+        <h2 className="text-[18px] font-extrabold text-[var(--text-primary)]">
           Workspace Settings
         </h2>
-        <p className="mt-1 text-[13px] text-[#566A8F] dark:text-[#9BB5D6]">
+        <p className="mt-1 text-[13px] text-[var(--text-secondary)]">
           Customize appearance and automated risk alert thresholds.
         </p>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E3EEFF] bg-[#F5F9FF] p-4 dark:border-[#1D3E68] dark:bg-[#0B1E36]">
+      <div className={`flex flex-wrap items-center justify-between gap-4 ${subCardCls}`}>
         <div>
-          <p className="text-[14.5px] font-bold text-[#101B46] dark:text-white">
+          <p className="text-[14.5px] font-bold text-[var(--text-primary)]">
             Interface Theme
           </p>
-          <p className="text-[12.5px] text-[#566A8F] dark:text-[#9BB5D6]">
+          <p className="text-[12.5px] text-[var(--text-secondary)]">
             Active theme: <span className="capitalize font-semibold">{theme}</span>
           </p>
         </div>
@@ -519,10 +482,10 @@ export function SecondaryViews({
           <button
             type="button"
             onClick={() => setTheme("light")}
-            className={`rounded-lg px-4 py-2 text-[13px] font-bold cursor-pointer ${
+            className={`rounded-lg px-4 py-2 text-[13px] font-bold cursor-pointer transition-colors ${
               theme === "light"
-                ? "bg-[#1264E8] text-white"
-                : "border border-[#CFE0FB] text-[#3B527A] dark:border-[#245084] dark:text-slate-200"
+                ? "bg-[var(--primary-color)] text-white"
+                : "border border-[var(--input-border)] text-[var(--text-primary)] hover:bg-[var(--hover-surface)]"
             }`}
           >
             Light
@@ -530,10 +493,10 @@ export function SecondaryViews({
           <button
             type="button"
             onClick={() => setTheme("dark")}
-            className={`rounded-lg px-4 py-2 text-[13px] font-bold cursor-pointer ${
+            className={`rounded-lg px-4 py-2 text-[13px] font-bold cursor-pointer transition-colors ${
               theme === "dark"
-                ? "bg-[#00D9FF] text-[#041428]"
-                : "border border-[#CFE0FB] text-[#3B527A] dark:border-[#245084] dark:text-slate-200"
+                ? "bg-[var(--primary-color)] text-[#071426]"
+                : "border border-[var(--input-border)] text-[var(--text-primary)] hover:bg-[var(--hover-surface)]"
             }`}
           >
             Dark
@@ -541,10 +504,10 @@ export function SecondaryViews({
         </div>
       </div>
 
-      <div className="rounded-xl border border-[#E3EEFF] bg-[#F5F9FF] p-4 dark:border-[#1D3E68] dark:bg-[#0B1E36]">
-        <div className="flex justify-between text-[14px] font-bold text-[#101B46] dark:text-white mb-2">
+      <div className={subCardCls}>
+        <div className="flex justify-between text-[14px] font-bold text-[var(--text-primary)] mb-2">
           <label htmlFor="alert-threshold">Expense Spike Alert Threshold</label>
-          <span className="text-[#1264E8] dark:text-[#00D9FF]">{alertThreshold}%</span>
+          <span className="text-[var(--primary-color)]">{alertThreshold}%</span>
         </div>
         <input
           id="alert-threshold"
@@ -553,9 +516,9 @@ export function SecondaryViews({
           max={30}
           value={alertThreshold}
           onChange={(e) => setAlertThreshold(Number(e.target.value))}
-          className="w-full accent-[#1264E8] dark:accent-[#00D9FF] cursor-pointer"
+          className="w-full accent-[var(--primary-color)] cursor-pointer"
         />
-        <p className="mt-1.5 text-[12px] text-[#566A8F] dark:text-[#9BB5D6]">
+        <p className="mt-1.5 text-[12px] text-[var(--text-secondary)]">
           Notify automatically when monthly category expenses exceed {alertThreshold}% above rolling average.
         </p>
       </div>

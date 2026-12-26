@@ -126,7 +126,7 @@ export function DashboardHeader({
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#DCE7FA] bg-white/92 backdrop-blur-md dark:border-[#1B3A63] dark:bg-[#0A1B33]/92 theme-surface">
+    <header className="sticky top-0 z-30 border-b border-[var(--border-color)] bg-[var(--header-background)]/95 backdrop-blur-md theme-surface">
       <div className="flex h-[74px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-7">
         {/* Left: Hamburger + Title + Subtitle */}
         <div className="flex items-center gap-3 min-w-0">
@@ -134,21 +134,29 @@ export function DashboardHeader({
             type="button"
             onClick={onOpenMobileSidebar}
             aria-label="Open navigation menu"
-            className="inline-flex lg:hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#DCE7FA] bg-[#F4F8FF] text-[#101B46] dark:border-[#1D406D] dark:bg-[#102640] dark:text-white cursor-pointer"
+            className="inline-flex lg:hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--input-border)] bg-[var(--input-background)] text-[var(--text-primary)] hover:border-[var(--primary-color)] cursor-pointer"
           >
             <Menu className="h-5 w-5" />
           </button>
 
-          <div className="hidden sm:flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF2FF] text-[#1264E8] dark:bg-[#102640] dark:text-[#00D9FF] border border-[#D4E4FC] dark:border-[#1F4A7D]">
-            <LayoutDashboard className="h-5 w-5" strokeWidth={2.1} />
+          <div className="hidden sm:flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border-color)] bg-[var(--active-surface)] text-[var(--primary-color)]">
+            {activeSection === "business-profile" || activeSection === "financial-data" ? (
+              <Store className="h-5 w-5" strokeWidth={2.1} />
+            ) : (
+              <LayoutDashboard className="h-5 w-5" strokeWidth={2.1} />
+            )}
           </div>
 
           <div className="min-w-0">
-            <h1 className="truncate text-[18px] sm:text-[21px] font-extrabold tracking-tight text-[#101B46] dark:text-white leading-tight">
+            <h1 className="truncate text-[18px] sm:text-[20px] font-extrabold tracking-tight text-[var(--text-primary)] leading-tight">
               {meta.title}
             </h1>
-            <p className="hidden md:block truncate text-[12.5px] text-[#566A8F] dark:text-[#9BB5D6]">
-              {meta.subtitle}
+            <p className="hidden md:block truncate text-[12.5px] text-[var(--text-secondary)]">
+              {activeSection === "business-profile"
+                ? "Business Management > Business Profile"
+                : activeSection === "financial-data"
+                ? "Business Management > Financial Data"
+                : meta.subtitle}
             </p>
           </div>
         </div>
@@ -165,12 +173,12 @@ export function DashboardHeader({
               }}
               aria-haspopup="listbox"
               aria-expanded={bizOpen}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#D4E3FA] bg-[#F4F8FF] px-3 py-2 text-[13px] font-semibold text-[#101B46] hover:border-[#1264E8] dark:border-[#224A7A] dark:bg-[#102640] dark:text-white dark:hover:border-[#00D9FF] transition-colors cursor-pointer max-w-[180px] sm:max-w-[240px]"
+              className="inline-flex items-center gap-2 rounded-xl border border-[var(--input-border)] bg-[var(--input-background)] px-3 py-2 text-[13px] font-semibold text-[var(--text-primary)] hover:border-[var(--primary-color)] transition-colors cursor-pointer max-w-[180px] sm:max-w-[240px]"
             >
-              <Store className="h-4 w-4 shrink-0 text-[#1264E8] dark:text-[#00D9FF]" />
+              <Store className="h-4 w-4 shrink-0 text-[var(--primary-color)]" />
               <span className="truncate">{selectedBusiness.name}</span>
               <ChevronDown
-                className={`h-4 w-4 shrink-0 text-[#566A8F] dark:text-[#9BB5D6] transition-transform ${
+                className={`h-4 w-4 shrink-0 text-[var(--text-secondary)] transition-transform ${
                   bizOpen ? "rotate-180" : ""
                 }`}
               />
@@ -180,9 +188,9 @@ export function DashboardHeader({
               <div
                 role="listbox"
                 aria-label="Select business"
-                className="absolute right-0 mt-2 w-72 rounded-2xl border border-[#D4E3FA] bg-white p-2 shadow-[0_18px_42px_-12px_rgba(16,27,70,0.22)] dark:border-[#224A7A] dark:bg-[#0E223D] dark:shadow-[0_18px_42px_-12px_rgba(0,0,0,0.65)] z-40"
+                className="absolute right-0 mt-2 w-72 rounded-2xl border border-[var(--border-color)] bg-[var(--card-background)] p-2 shadow-[0_18px_42px_-12px_var(--shadow-color)] z-40"
               >
-                <p className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#566A8F] dark:text-[#8FB0D8]">
+                <p className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
                   Switch Business
                 </p>
                 {businesses.map((biz) => {
@@ -199,13 +207,13 @@ export function DashboardHeader({
                       }}
                       className={`flex w-full items-start justify-between gap-2 rounded-xl px-3 py-2.5 text-left transition-colors cursor-pointer ${
                         active
-                          ? "bg-[#EBF3FF] text-[#1264E8] dark:bg-[#16365E] dark:text-[#00D9FF]"
-                          : "text-[#101B46] hover:bg-[#F4F8FF] dark:text-slate-100 dark:hover:bg-[#132E50]"
+                          ? "bg-[var(--active-surface)] text-[var(--primary-color)]"
+                          : "text-[var(--text-primary)] hover:bg-[var(--hover-surface)]"
                       }`}
                     >
                       <div className="min-w-0">
                         <p className="truncate text-[13px] font-bold">{biz.name}</p>
-                        <p className="truncate text-[11.5px] text-[#566A8F] dark:text-[#9BB5D6]">
+                        <p className="truncate text-[11.5px] text-[var(--text-secondary)]">
                           {biz.industry} • {biz.location}
                         </p>
                       </div>
@@ -225,7 +233,7 @@ export function DashboardHeader({
             aria-checked={isDark}
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#D4E3FA] bg-[#F4F8FF] text-[#1264E8] hover:border-[#1264E8] dark:border-[#224A7A] dark:bg-[#102640] dark:text-[#00D9FF] dark:hover:border-[#00D9FF] transition-colors cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--input-border)] bg-[var(--input-background)] text-[var(--primary-color)] hover:border-[var(--primary-color)] transition-colors cursor-pointer"
           >
             {isDark ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
           </button>
@@ -240,28 +248,27 @@ export function DashboardHeader({
               }}
               aria-label="Open notifications"
               aria-expanded={notifOpen}
-              className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#D4E3FA] bg-[#F4F8FF] text-[#101B46] hover:border-[#1264E8] dark:border-[#224A7A] dark:bg-[#102640] dark:text-slate-100 dark:hover:border-[#00D9FF] transition-colors cursor-pointer"
+              className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--input-border)] bg-[var(--input-background)] text-[var(--text-primary)] hover:border-[var(--primary-color)] transition-colors cursor-pointer"
             >
               <Bell className="h-[18px] w-[18px]" />
               {unreadCount > 0 && (
                 <span className="absolute right-1.5 top-1.5 flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-[#1264E8] dark:bg-[#00D9FF] opacity-75 animate-ping" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#1264E8] dark:bg-[#00D9FF]" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--primary-color)]" />
                 </span>
               )}
             </button>
 
             {notifOpen && (
-              <div className="absolute right-0 mt-2 w-80 max-w-[90vw] rounded-2xl border border-[#D4E3FA] bg-white p-3 shadow-[0_18px_42px_-12px_rgba(16,27,70,0.24)] dark:border-[#224A7A] dark:bg-[#0E223D] dark:shadow-[0_18px_42px_-12px_rgba(0,0,0,0.7)] z-40">
-                <div className="flex items-center justify-between pb-2 border-b border-[#E5EEFB] dark:border-[#1D3E68]">
-                  <span className="text-[13px] font-bold text-[#101B46] dark:text-white">
+              <div className="absolute right-0 mt-2 w-80 max-w-[90vw] rounded-2xl border border-[var(--border-color)] bg-[var(--card-background)] p-3 shadow-[0_18px_42px_-12px_var(--shadow-color)] z-40">
+                <div className="flex items-center justify-between pb-2 border-b border-[var(--divider-color)]">
+                  <span className="text-[13px] font-bold text-[var(--text-primary)]">
                     Notifications ({unreadCount})
                   </span>
                   {unreadCount > 0 && (
                     <button
                       type="button"
                       onClick={onMarkAllRead}
-                      className="text-[11.5px] font-semibold text-[#1264E8] hover:underline dark:text-[#00D9FF] cursor-pointer"
+                      className="text-[11.5px] font-semibold text-[var(--primary-color)] hover:underline cursor-pointer"
                     >
                       Mark all read
                     </button>
@@ -272,21 +279,21 @@ export function DashboardHeader({
                   {notifications.map((n) => (
                     <li
                       key={n.id}
-                      className={`rounded-xl p-2.5 text-left transition-colors ${
+                      className={`rounded-xl p-2.5 text-left transition-colors border ${
                         n.read
-                          ? "bg-slate-50/70 dark:bg-[#102640]/50"
-                          : "bg-[#EFF5FF] dark:bg-[#143257] border border-[#D4E4FC] dark:border-[#00D9FF]/30"
+                          ? "bg-[var(--form-background)] border-transparent"
+                          : "bg-[var(--active-surface)] border-[var(--input-border)]"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-[12.5px] font-bold text-[#101B46] dark:text-white">
+                        <p className="text-[12.5px] font-bold text-[var(--text-primary)]">
                           {n.title}
                         </p>
-                        <span className="text-[10.5px] text-[#647B99] dark:text-[#8FB0D8] shrink-0">
+                        <span className="text-[10.5px] text-[var(--text-secondary)] shrink-0">
                           {n.time}
                         </span>
                       </div>
-                      <p className="mt-1 text-[11.5px] leading-snug text-[#4B6186] dark:text-[#BCD0E8]">
+                      <p className="mt-1 text-[11.5px] leading-snug text-[var(--text-secondary)]">
                         {n.description}
                       </p>
                     </li>
@@ -299,7 +306,7 @@ export function DashboardHeader({
                     setNotifOpen(false);
                     onOpenNotificationsPage();
                   }}
-                  className="mt-2.5 w-full rounded-xl bg-[#F4F8FF] py-2 text-[12px] font-bold text-[#1264E8] hover:bg-[#E6F0FF] dark:bg-[#102640] dark:text-[#00D9FF] dark:hover:bg-[#16365E] transition-colors cursor-pointer"
+                  className="mt-2.5 w-full rounded-xl bg-[var(--active-surface)] py-2 text-[12px] font-bold text-[var(--primary-color)] hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
                 >
                   View all notifications
                 </button>
@@ -307,11 +314,11 @@ export function DashboardHeader({
             )}
           </div>
 
-          {/* Circular User Profile Avatar (No Personal Name) */}
+          {/* Circular User Profile Avatar */}
           <span
             title="Account Profile"
             aria-label="User profile"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1264E8] to-[#20C4E8] text-[14px] font-extrabold text-white shadow-[0_6px_16px_-4px_rgba(18,100,232,0.45)] dark:from-[#1685FF] dark:to-[#00D9FF] dark:text-[#041428]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[var(--primary-color)] to-[var(--secondary-color)] text-[14px] font-extrabold text-white dark:text-[#071426] shadow-sm"
           >
             U
           </span>

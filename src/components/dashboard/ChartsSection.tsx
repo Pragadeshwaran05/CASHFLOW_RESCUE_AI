@@ -24,6 +24,9 @@ interface ChartsSectionProps {
   onTimeframeChange: (tf: TimeframeKey) => void;
 }
 
+const cardCls =
+  "rounded-2xl border border-[var(--border-color)] bg-[var(--card-background)] p-5 shadow-[0_6px_20px_-10px_var(--shadow-color)] theme-surface";
+
 export function ChartsSection({
   business,
   timeframe,
@@ -43,13 +46,15 @@ export function ChartsSection({
 
   const forecastMax = Math.max(...business.forecast.map((f) => f.value)) * 1.25;
 
-  const axisColor = isDark ? "#9DB7D8" : "#4E658C";
-  const gridColor = isDark ? "rgba(120, 175, 240, 0.14)" : "rgba(18, 100, 232, 0.09)";
-  const salesColor = isDark ? "#00D9FF" : "#1264E8";
+  // Aligned with centralized CSS tokens
+  const axisColor = isDark ? "#A8B8CC" : "#64748B";
+  const gridColor = isDark ? "#263D56" : "#E5EDF7";
+  const salesColor = isDark ? "#38BDF8" : "#2196F3";
   const expenseColor = isDark ? "#C084FC" : "#9333EA";
-  const tooltipBg = isDark ? "#0A1B33" : "#FFFFFF";
-  const tooltipBorder = isDark ? "#1E4C82" : "#CFE0FB";
-  const tooltipText = isDark ? "#F4F8FF" : "#101B46";
+  const successColor = isDark ? "#22C58B" : "#16A36A";
+  const tooltipBg = isDark ? "#10243D" : "#FFFFFF";
+  const tooltipBorder = isDark ? "#294663" : "#D9E6F5";
+  const tooltipText = isDark ? "#F1F5F9" : "#172B4D";
 
   return (
     <section
@@ -57,26 +62,32 @@ export function ChartsSection({
       className="grid grid-cols-1 lg:grid-cols-12 gap-4"
     >
       {/* Left: Sales vs Expenses Trend AreaChart */}
-      <div className="lg:col-span-8 rounded-2xl border border-[#D4E3FA] bg-white p-5 shadow-[0_10px_28px_-14px_rgba(16,27,70,0.14)] dark:border-[#1E3F6B] dark:bg-[#102640] dark:shadow-[0_12px_30px_-14px_rgba(0,0,0,0.55)] theme-surface">
+      <div className={`lg:col-span-8 ${cardCls}`}>
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF2FF] text-[#1264E8] dark:bg-[#16365E] dark:text-[#00D9FF]">
+            <span
+              className="flex h-8 w-8 items-center justify-center rounded-lg"
+              style={{
+                backgroundColor: "var(--badge-info-bg)",
+                color: "var(--primary-color)",
+              }}
+            >
               <TrendingUp className="h-4.5 w-4.5" strokeWidth={2.2} />
             </span>
-            <h3 className="text-[16.5px] font-bold text-[#101B46] dark:text-white">
+            <h3 className="text-[16px] font-bold text-[var(--text-primary)]">
               Sales vs Expenses Trend
             </h3>
           </div>
 
           <div className="flex flex-wrap items-center gap-3.5 text-[12.5px] font-semibold">
-            <span className="inline-flex items-center gap-1.5 text-[#3B527A] dark:text-[#C5D8EE]">
+            <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
               <span
                 className="h-2.5 w-2.5 rounded-full"
                 style={{ backgroundColor: salesColor }}
               />
               Sales
             </span>
-            <span className="inline-flex items-center gap-1.5 text-[#3B527A] dark:text-[#C5D8EE]">
+            <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
               <span
                 className="h-2.5 w-2.5 rounded-full"
                 style={{ backgroundColor: expenseColor }}
@@ -88,11 +99,17 @@ export function ChartsSection({
               aria-label="Filter chart time period"
               value={timeframe}
               onChange={(e) => onTimeframeChange(e.target.value as TimeframeKey)}
-              className="rounded-lg border border-[#CFE0FB] bg-[#F4F8FF] px-3 py-1.5 text-[12.5px] font-semibold text-[#101B46] focus:border-[#1264E8] focus:outline-none dark:border-[#245084] dark:bg-[#0B203B] dark:text-white dark:focus:border-[#00D9FF] cursor-pointer"
+              className="rounded-lg border border-[var(--input-border)] bg-[var(--input-background)] px-3 py-1.5 text-[12.5px] font-semibold text-[var(--text-primary)] focus:border-[var(--primary-color)] focus:outline-none cursor-pointer"
             >
-              <option value="3m">Last 3 Months</option>
-              <option value="6m">Last 6 Months</option>
-              <option value="12m">Last 12 Months</option>
+              <option value="3m" className="bg-[var(--card-background)] text-[var(--text-primary)]">
+                Last 3 Months
+              </option>
+              <option value="6m" className="bg-[var(--card-background)] text-[var(--text-primary)]">
+                Last 6 Months
+              </option>
+              <option value="12m" className="bg-[var(--card-background)] text-[var(--text-primary)]">
+                Last 12 Months
+              </option>
             </select>
           </div>
         </div>
@@ -105,12 +122,12 @@ export function ChartsSection({
             >
               <defs>
                 <linearGradient id={salesAreaGrad} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={salesColor} stopOpacity={isDark ? 0.34 : 0.28} />
-                  <stop offset="100%" stopColor={salesColor} stopOpacity={0.02} />
+                  <stop offset="0%" stopColor={salesColor} stopOpacity={isDark ? 0.28 : 0.22} />
+                  <stop offset="100%" stopColor={salesColor} stopOpacity={0.01} />
                 </linearGradient>
                 <linearGradient id={expAreaGrad} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={expenseColor} stopOpacity={isDark ? 0.32 : 0.26} />
-                  <stop offset="100%" stopColor={expenseColor} stopOpacity={0.02} />
+                  <stop offset="0%" stopColor={expenseColor} stopOpacity={isDark ? 0.26 : 0.2} />
+                  <stop offset="100%" stopColor={expenseColor} stopOpacity={0.01} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
@@ -135,7 +152,7 @@ export function ChartsSection({
                   borderRadius: "12px",
                   fontSize: "12.5px",
                   color: tooltipText,
-                  boxShadow: "0 10px 26px rgba(10, 27, 51, 0.22)",
+                  boxShadow: "0 10px 24px rgba(0, 0, 0, 0.16)",
                 }}
                 formatter={(value: number | string, name: string) => [
                   `₹${Number(value).toFixed(2)}L`,
@@ -147,20 +164,20 @@ export function ChartsSection({
                 dataKey="sales"
                 name="Sales"
                 stroke={salesColor}
-                strokeWidth={2.8}
+                strokeWidth={2.6}
                 fill={`url(#${salesAreaGrad})`}
-                dot={{ r: 4.5, fill: isDark ? "#0A1B33" : "#FFFFFF", stroke: salesColor, strokeWidth: 2.5 }}
-                activeDot={{ r: 6.5, fill: salesColor, stroke: "#FFFFFF", strokeWidth: 2 }}
+                dot={{ r: 4, fill: isDark ? "#10243D" : "#FFFFFF", stroke: salesColor, strokeWidth: 2.2 }}
+                activeDot={{ r: 6, fill: salesColor, stroke: "#FFFFFF", strokeWidth: 2 }}
               />
               <Area
                 type="monotone"
                 dataKey="expenses"
                 name="Expenses"
                 stroke={expenseColor}
-                strokeWidth={2.6}
+                strokeWidth={2.4}
                 fill={`url(#${expAreaGrad})`}
-                dot={{ r: 4.5, fill: isDark ? "#0A1B33" : "#FFFFFF", stroke: expenseColor, strokeWidth: 2.5 }}
-                activeDot={{ r: 6.5, fill: expenseColor, stroke: "#FFFFFF", strokeWidth: 2 }}
+                dot={{ r: 4, fill: isDark ? "#10243D" : "#FFFFFF", stroke: expenseColor, strokeWidth: 2.2 }}
+                activeDot={{ r: 6, fill: expenseColor, stroke: "#FFFFFF", strokeWidth: 2 }}
               />
             </AreaChart>
           </ResponsiveContainer>
@@ -168,12 +185,18 @@ export function ChartsSection({
       </div>
 
       {/* Right: Cash Flow Forecast BarChart */}
-      <div className="lg:col-span-4 rounded-2xl border border-[#D4E3FA] bg-white p-5 shadow-[0_10px_28px_-14px_rgba(16,27,70,0.14)] dark:border-[#1E3F6B] dark:bg-[#102640] dark:shadow-[0_12px_30px_-14px_rgba(0,0,0,0.55)] theme-surface flex flex-col">
+      <div className={`lg:col-span-4 flex flex-col ${cardCls}`}>
         <div className="flex items-center gap-2.5 mb-3">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF2FF] text-[#1264E8] dark:bg-[#16365E] dark:text-[#00D9FF]">
+          <span
+            className="flex h-8 w-8 items-center justify-center rounded-lg"
+            style={{
+              backgroundColor: "var(--badge-info-bg)",
+              color: "var(--primary-color)",
+            }}
+          >
             <Calendar className="h-4.5 w-4.5" strokeWidth={2.2} />
           </span>
-          <h3 className="text-[16.5px] font-bold text-[#101B46] dark:text-white">
+          <h3 className="text-[16px] font-bold text-[var(--text-primary)]">
             Cash Flow Forecast
           </h3>
         </div>
@@ -186,8 +209,8 @@ export function ChartsSection({
             >
               <defs>
                 <linearGradient id={inflowBarGrad} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={isDark ? "#22E89B" : "#10D981"} />
-                  <stop offset="100%" stopColor={isDark ? "#059669" : "#059669"} />
+                  <stop offset="0%" stopColor={successColor} stopOpacity={1} />
+                  <stop offset="100%" stopColor={successColor} stopOpacity={0.78} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
@@ -200,7 +223,9 @@ export function ChartsSection({
               />
               <YAxis hide domain={[0, forecastMax]} />
               <Tooltip
-                cursor={{ fill: isDark ? "rgba(0, 217, 255, 0.08)" : "rgba(18, 100, 232, 0.06)" }}
+                cursor={{
+                  fill: isDark ? "rgba(56, 189, 248, 0.08)" : "rgba(33, 150, 243, 0.06)",
+                }}
                 contentStyle={{
                   backgroundColor: tooltipBg,
                   border: `1px solid ${tooltipBorder}`,
@@ -208,7 +233,11 @@ export function ChartsSection({
                   fontSize: "12.5px",
                   color: tooltipText,
                 }}
-                formatter={(value: number | string, _name: string, props: { payload?: { isActual?: boolean } }) => [
+                formatter={(
+                  value: number | string,
+                  _name: string,
+                  props: { payload?: { isActual?: boolean } }
+                ) => [
                   `₹${Number(value).toFixed(2)}L`,
                   props?.payload?.isActual ? "Projected Inflow" : "Forecast (AI)",
                 ]}
@@ -221,16 +250,10 @@ export function ChartsSection({
                       item.isActual
                         ? `url(#${inflowBarGrad})`
                         : isDark
-                        ? "rgba(22, 133, 255, 0.16)"
-                        : "rgba(18, 100, 232, 0.1)"
+                        ? "rgba(56, 189, 248, 0.14)"
+                        : "rgba(33, 150, 243, 0.1)"
                     }
-                    stroke={
-                      item.isActual
-                        ? undefined
-                        : isDark
-                        ? "#00D9FF"
-                        : "#1264E8"
-                    }
+                    stroke={item.isActual ? undefined : salesColor}
                     strokeWidth={item.isActual ? 0 : 2}
                     strokeDasharray={item.isActual ? undefined : "5 4"}
                   />
@@ -240,7 +263,7 @@ export function ChartsSection({
                   position="top"
                   offset={8}
                   style={{
-                    fill: isDark ? "#F1F7FF" : "#101B46",
+                    fill: tooltipText,
                     fontSize: "12px",
                     fontWeight: 700,
                   }}
@@ -251,13 +274,24 @@ export function ChartsSection({
         </div>
 
         {/* Bottom Legend */}
-        <div className="mt-2 pt-2 border-t border-[#E6EFFC] dark:border-[#1D3E68] flex flex-wrap items-center justify-center gap-5 text-[12px] font-semibold text-[#425A7D] dark:text-[#BDD2EB]">
+        <div className="mt-2 pt-2.5 border-t border-[var(--divider-color)] flex flex-wrap items-center justify-center gap-5 text-[12px] font-semibold text-[var(--text-secondary)]">
           <span className="inline-flex items-center gap-2">
-            <span className="h-3 w-3 rounded-[4px] bg-gradient-to-b from-emerald-400 to-emerald-600" />
+            <span
+              className="h-3 w-3 rounded-[4px]"
+              style={{ backgroundColor: successColor }}
+            />
             Projected Inflow
           </span>
           <span className="inline-flex items-center gap-2">
-            <span className="h-3 w-3 rounded-[4px] border-2 border-dashed border-[#1264E8] bg-[#1264E8]/10 dark:border-[#00D9FF] dark:bg-[#00D9FF]/15" />
+            <span
+              className="h-3 w-3 rounded-[4px] border-2 border-dashed"
+              style={{
+                borderColor: salesColor,
+                backgroundColor: isDark
+                  ? "rgba(56, 189, 248, 0.14)"
+                  : "rgba(33, 150, 243, 0.1)",
+              }}
+            />
             Forecast (AI)
           </span>
         </div>

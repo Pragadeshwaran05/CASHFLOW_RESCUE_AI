@@ -47,7 +47,7 @@ export function DashboardShell() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F8FF] dark:bg-[#071426] text-[#101B46] dark:text-white theme-surface">
+    <div className="min-h-screen bg-[var(--background)] text-[var(--text-primary)] theme-surface">
       {/* Fixed Left Sidebar */}
       <DashboardSidebar
         activeSection={activeSection}

@@ -8,8 +8,8 @@ export function WelcomeBanner() {
   const botBodyGrad = useId();
 
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-[#CFE0FB] bg-gradient-to-r from-[#EBF4FF] via-[#DCEEFF] to-[#C8E4FF] px-6 py-5 sm:px-8 sm:py-6 shadow-[0_10px_28px_-14px_rgba(18,100,232,0.22)] dark:border-[#1E4B80] dark:from-[#0C2546] dark:via-[#0F315D] dark:to-[#0A2242] dark:shadow-[0_12px_34px_-12px_rgba(0,0,0,0.55)] theme-surface">
-      {/* Blue Wave Decoration */}
+    <section className="relative overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--card-background)] px-6 py-5 sm:px-8 sm:py-6 shadow-[0_6px_20px_-10px_var(--shadow-color)] theme-surface">
+      {/* Subtle Blue Wave Decoration */}
       <svg
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 h-full w-full"
@@ -18,14 +18,14 @@ export function WelcomeBanner() {
       >
         <defs>
           <linearGradient id={waveGrad1} x1="0" y1="0" x2="1" y2="0.4">
-            <stop offset="0%" stopColor="#1264E8" stopOpacity="0.04" />
-            <stop offset="55%" stopColor="#1264E8" stopOpacity="0.16" />
-            <stop offset="100%" stopColor="#20C4E8" stopOpacity="0.28" />
+            <stop offset="0%" style={{ stopColor: "var(--primary-color)" }} stopOpacity="0.02" />
+            <stop offset="60%" style={{ stopColor: "var(--primary-color)" }} stopOpacity="0.09" />
+            <stop offset="100%" style={{ stopColor: "var(--secondary-color)" }} stopOpacity="0.18" />
           </linearGradient>
           <linearGradient id={waveGrad2} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#20C4E8" stopOpacity="0.02" />
-            <stop offset="65%" stopColor="#00D9FF" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#1685FF" stopOpacity="0.25" />
+            <stop offset="0%" style={{ stopColor: "var(--secondary-color)" }} stopOpacity="0.01" />
+            <stop offset="68%" style={{ stopColor: "var(--secondary-color)" }} stopOpacity="0.12" />
+            <stop offset="100%" style={{ stopColor: "var(--primary-color)" }} stopOpacity="0.18" />
           </linearGradient>
         </defs>
         <path
@@ -41,10 +41,10 @@ export function WelcomeBanner() {
       <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         {/* Left Copy (No personal name) */}
         <div>
-          <h2 className="text-[22px] sm:text-[26px] font-extrabold tracking-tight text-[#101B46] dark:text-white leading-tight">
+          <h2 className="text-[22px] sm:text-[26px] font-extrabold tracking-tight text-[var(--text-primary)] leading-tight">
             Welcome Back! <span aria-hidden="true">👋</span>
           </h2>
-          <p className="mt-1.5 text-[14px] sm:text-[15px] text-[#3B527A] dark:text-[#C0D5EE]">
+          <p className="mt-1.5 text-[14px] sm:text-[15px] text-[var(--text-secondary)]">
             Here&apos;s your business overview and CashFlow Rescue AI insights.
           </p>
         </div>
