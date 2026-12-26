@@ -19,9 +19,10 @@ import {
   TimeframeKey,
 } from "@/data/dashboardData";
 import { BusinessProfileView } from "./BusinessProfileView";
-import { ChartsSection } from "./ChartsSection";
+import { CashFlowForecastView } from "./CashFlowForecastView";
 import { FinancialDataView } from "./FinancialDataView";
 import { KpiCards } from "./KpiCards";
+import { SalesExpensesView } from "./SalesExpensesView";
 import { useTheme } from "@/components/ThemeProvider";
 
 interface SecondaryViewsProps {
@@ -59,17 +60,12 @@ export function SecondaryViews({
   const [downloadedId, setDownloadedId] = useState<string | null>(null);
   const [alertThreshold, setAlertThreshold] = useState(10);
 
-  if (section === "sales-expenses" || section === "cash-flow-forecast") {
-    return (
-      <div className="space-y-5">
-        <KpiCards business={business} />
-        <ChartsSection
-          business={business}
-          timeframe={timeframe}
-          onTimeframeChange={onTimeframeChange}
-        />
-      </div>
-    );
+  if (section === "sales-expenses") {
+    return <SalesExpensesView businessName={business.name} />;
+  }
+
+  if (section === "cash-flow-forecast") {
+    return <CashFlowForecastView businessName={business.name} />;
   }
 
   if (section === "business-profile") {
